@@ -2,11 +2,14 @@ import { useEffect, useState } from "react";
 import { mars } from "../../../assets/images";
 import Footer from "../Footer";
 import Sidebar from "../Sidebar";
+import axios from "axios";
 
 const index = () => {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(false);
   const [showModal, setShowModal] = useState(false);
+
+  // const axios = require("axios").defaults;
 
   const handleDisplayModeal = () => {
     setShowModal(!showModal);
@@ -16,15 +19,15 @@ const index = () => {
     async function fetchApiData() {
       const NASA_KEY = import.meta.env.VITE_NASA_API_KEY;
 
-      const url =
-        "https://api.nasa.gov/planetary/apod" + `?api_key=${NASA_KEY}`;
-      try {
-        const res = await fetch(url);
-        const apiData = await res.json();
-        setData(apiData);
-      } catch (err) {
-        console.log(err.message);
-      }
+      axios
+        .get("https://api.nasa.gov/planetary/apod" + `?api_key=${NASA_KEY}`)
+        .then((res) => {
+          const apiData = res.data;
+          setData(apiData);
+        })
+        .catch((err) => {
+          console.log(err.message);
+        });
     }
     fetchApiData();
   }, []);
