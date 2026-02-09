@@ -2,7 +2,7 @@ import React from "react";
 
 const index = ({ handleDisplayModeal, data }) => {
   return (
-    <div className="fixed bottom-0 w-full left-0 text-white flex  justify-around p-4 z-1">
+    <div className="absolute left-0 bottom-0 w-screen text-white flex  justify-around p-4 z-1">
       <div className="absolute inset-0 bg-linear-to-t from-[#030615] to-transparent opacity-90"></div>
 
       <div className="flex flex-col gap-2">

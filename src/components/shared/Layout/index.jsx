@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { mars } from "../../../assets/images";
 import Footer from "../Footer";
 import Sidebar from "../Sidebar";
-import axios from "axios";
+import nasaClient from "../../../api/nasaClient";
 
 const index = () => {
   const [data, setData] = useState(null);
@@ -17,17 +17,15 @@ const index = () => {
 
   useEffect(() => {
     async function fetchApiData() {
-      const NASA_KEY = import.meta.env.VITE_NASA_API_KEY;
-
-      axios
-        .get("https://api.nasa.gov/planetary/apod" + `?api_key=${NASA_KEY}`)
-        .then((res) => {
-          const apiData = res.data;
-          setData(apiData);
-        })
-        .catch((err) => {
-          console.log(err.message);
-        });
+      setLoading(true);
+      try {
+        const res = await nasaClient.get("/apod");
+        setData(res.data);
+      } catch (err) {
+        console.error(err.message);
+      } finally {
+        setLoading(false);
+      }
     }
     fetchApiData();
   }, []);
